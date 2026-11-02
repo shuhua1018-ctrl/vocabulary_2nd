@@ -29,6 +29,13 @@
       "file": "lesson6.csv"
     },
     {
+      "id": "review4",
+      "source": "課本",
+      "unit": "Review 4",
+      "label": "課本｜Review 4",
+      "file": "review4.csv"
+    },
+    {
       "id": "oct_unit8",
       "source": "雜誌",
       "unit": "October Unit 8",
@@ -69,6 +76,13 @@
       "unit": "October Unit 13",
       "label": "雜誌｜October Unit 13",
       "file": "oct_unit13.csv"
+    },
+    {
+      "id": "nov_unit3",
+      "source": "雜誌",
+      "unit": "November Unit 3",
+      "label": "雜誌｜November Unit 14",
+      "file": "oct_unit14.csv"
     },
     {
       "id": "nov_unit1",
