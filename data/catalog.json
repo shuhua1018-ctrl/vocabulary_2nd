@@ -1,14 +1,14 @@
 {
+  "exams": [
+    {
+      "id": "g11_s1_exam2",
+      "label": "高二上第二次月考"
+    }
+  ],
   "decks": [
     {
-      "id": "review2",
-      "source": "課本",
-      "unit": "Review 2",
-      "label": "課本｜Review 2",
-      "file": "review2.csv"
-    },
-    {
       "id": "lesson4",
+      "exam": "g11_s1_exam2",
       "source": "課本",
       "unit": "Lesson 4",
       "label": "課本｜Lesson 4",
@@ -16,6 +16,7 @@
     },
     {
       "id": "lesson5",
+      "exam": "g11_s1_exam2",
       "source": "課本",
       "unit": "Lesson 5",
       "label": "課本｜Lesson 5",
@@ -23,13 +24,23 @@
     },
     {
       "id": "lesson6",
+      "exam": "g11_s1_exam2",
       "source": "課本",
       "unit": "Lesson 6",
       "label": "課本｜Lesson 6",
       "file": "lesson6.csv"
     },
     {
+      "id": "review2",
+      "exam": "g11_s1_exam2",
+      "source": "課本",
+      "unit": "Review 2",
+      "label": "課本｜Review 2",
+      "file": "review2.csv"
+    },
+    {
       "id": "review4",
+      "exam": "g11_s1_exam2",
       "source": "課本",
       "unit": "Review 4",
       "label": "課本｜Review 4",
@@ -37,93 +48,98 @@
     },
     {
       "id": "oct_unit8",
+      "exam": "g11_s1_exam2",
       "source": "雜誌",
-      "unit": "October Unit 8",
-      "label": "雜誌｜October Unit 8",
+      "unit": "10月 Unit 8",
+      "label": "雜誌｜10月 Unit 8",
       "file": "oct_unit8.csv"
     },
     {
       "id": "oct_unit9",
+      "exam": "g11_s1_exam2",
       "source": "雜誌",
-      "unit": "October Unit 9",
-      "label": "雜誌｜October Unit 9",
+      "unit": "10月 Unit 9",
+      "label": "雜誌｜10月 Unit 9",
       "file": "oct_unit9.csv"
     },
     {
       "id": "oct_unit10",
+      "exam": "g11_s1_exam2",
       "source": "雜誌",
-      "unit": "October Unit 10",
-      "label": "雜誌｜October Unit 10",
+      "unit": "10月 Unit 10",
+      "label": "雜誌｜10月 Unit 10",
       "file": "oct_unit10.csv"
     },
     {
       "id": "oct_unit11",
+      "exam": "g11_s1_exam2",
       "source": "雜誌",
-      "unit": "October Unit 11",
-      "label": "雜誌｜October Unit 11",
+      "unit": "10月 Unit 11",
+      "label": "雜誌｜10月 Unit 11",
       "file": "oct_unit11.csv"
     },
     {
       "id": "oct_unit12",
+      "exam": "g11_s1_exam2",
       "source": "雜誌",
-      "unit": "October Unit 12",
-      "label": "雜誌｜October Unit 12",
+      "unit": "10月 Unit 12",
+      "label": "雜誌｜10月 Unit 12",
       "file": "oct_unit12.csv"
     },
     {
       "id": "oct_unit13",
+      "exam": "g11_s1_exam2",
       "source": "雜誌",
-      "unit": "October Unit 13",
-      "label": "雜誌｜October Unit 13",
+      "unit": "10月 Unit 13",
+      "label": "雜誌｜10月 Unit 13",
       "file": "oct_unit13.csv"
     },
     {
-      "id": "oct_unit14",
-      "source": "雜誌",
-      "unit": "October Unit 14",
-      "label": "雜誌｜October Unit 14",
-      "file": "oct_unit14.csv"
-    },
-    {
       "id": "nov_unit1",
+      "exam": "g11_s1_exam2",
       "source": "雜誌",
-      "unit": "November Unit 1",
-      "label": "雜誌｜November Unit 1",
+      "unit": "11月 Unit 1",
+      "label": "雜誌｜11月 Unit 1",
       "file": "nov_unit1.csv"
     },
     {
       "id": "nov_unit2",
+      "exam": "g11_s1_exam2",
       "source": "雜誌",
-      "unit": "November Unit 2",
-      "label": "雜誌｜November Unit 2",
+      "unit": "11月 Unit 2",
+      "label": "雜誌｜11月 Unit 2",
       "file": "nov_unit2.csv"
     },
     {
       "id": "nov_unit3",
+      "exam": "g11_s1_exam2",
       "source": "雜誌",
-      "unit": "November Unit 3",
-      "label": "雜誌｜November Unit 3",
+      "unit": "11月 Unit 3",
+      "label": "雜誌｜11月 Unit 3",
       "file": "nov_unit3.csv"
     },
     {
       "id": "nov_unit4",
+      "exam": "g11_s1_exam2",
       "source": "雜誌",
-      "unit": "November Unit 4",
-      "label": "雜誌｜November Unit 4",
+      "unit": "11月 Unit 4",
+      "label": "雜誌｜11月 Unit 4",
       "file": "nov_unit4.csv"
     },
     {
       "id": "nov_unit5",
+      "exam": "g11_s1_exam2",
       "source": "雜誌",
-      "unit": "November Unit 5",
-      "label": "雜誌｜November Unit 5",
+      "unit": "11月 Unit 5",
+      "label": "雜誌｜11月 Unit 5",
       "file": "nov_unit5.csv"
     },
     {
       "id": "nov_unit6",
+      "exam": "g11_s1_exam2",
       "source": "雜誌",
-      "unit": "November Unit 6",
-      "label": "雜誌｜November Unit 6",
+      "unit": "11月 Unit 6",
+      "label": "雜誌｜11月 Unit 6",
       "file": "nov_unit6.csv"
     }
   ]
