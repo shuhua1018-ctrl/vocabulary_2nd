@@ -7,7 +7,7 @@ import { calculateStats } from "./statistics.js";
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 const app = $("#app"), statusEl = $("#loadStatus"), toastEl = $("#toast");
-let allWords = [], words = [], decks = [], selectedSource = "all", selectedUnit = "all", state, page = "review", reviewQueue = [], flipped = false, currentReview = null;
+let allWords = [], words = [], decks = [], selectedExam = "all", selectedSources = new Set(), selectedUnits = new Set(), exams = [], state, page = "review", reviewQueue = [], flipped = false, currentReview = null;
 let quiz = null, toastTimer = null;
 
 function toast(message) {
@@ -34,25 +34,57 @@ function getFavorites() { return words.filter(w => record(w.id).favorite); }
 function getWrong() { return words.filter(w => (record(w.id).wrongCount || 0) > 0); }
 function getDue() { return words.filter(w => record(w.id).nextReviewAt && Date.parse(record(w.id).nextReviewAt) <= Date.now()); }
 
+function examDecks() {
+  return decks.filter(d => selectedExam === "all" || d.exam === selectedExam);
+}
+function sourceDecks() {
+  return examDecks().filter(d => selectedSources.has(d.source));
+}
+function resetFilters() {
+  selectedSources = new Set(examDecks().map(d => d.source));
+  selectedUnits = new Set(sourceDecks().map(d => d.id));
+}
 function getFilteredWords() {
-  return allWords.filter(w => (selectedSource === "all" || w.source === selectedSource) && (selectedUnit === "all" || w.deckId === selectedUnit));
+  return allWords.filter(w => (selectedExam === "all" || w.exam === selectedExam) && selectedSources.has(w.source) && selectedUnits.has(w.deckId));
 }
 function filterBar() {
-  const sources = [...new Set(allWords.map(w => w.source))];
-  const units = allWords.filter(w => selectedSource === "all" || w.source === selectedSource)
-    .reduce((acc, w) => { if (!acc.some(d => d.id === w.deckId)) acc.push({id:w.deckId, label:w.deckLabel}); return acc; }, []);
-  return `<section class="filter-panel"><div class="filter-title"><strong>教材篩選</strong><span class="muted">選擇後會直接更新練習題庫</span></div><div class="filter-controls">
-    <label class="field">單字來源<select class="select" id="sourceFilter"><option value="all" ${selectedSource === "all" ? "selected" : ""}>全部教材</option>${sources.map(v=>`<option value="${esc(v)}" ${selectedSource === v ? "selected" : ""}>${esc(v)}</option>`).join("")}</select></label>
-    <label class="field">單元<select class="select" id="unitFilter"><option value="all" ${selectedUnit === "all" ? "selected" : ""}>全部單元</option>${units.map(v=>`<option value="${esc(v.id)}" ${selectedUnit === v.id ? "selected" : ""}>${esc(v.label)}</option>`).join("")}</select></label>
-    <div class="filter-count"><strong>${words.length}</strong><span>個單字</span></div>
-  </div></section>`;
+  const available = examDecks();
+  const sources = [...new Set(["課本", "雜誌", "高頻字", ...available.map(d => d.source)])];
+  return `<section class="filter-panel">
+    <div class="filter-title"><strong>教材篩選</strong><span class="muted">可跨來源、跨單元混合練習</span></div>
+    <label class="field">一、段考別<select class="select" id="examFilter">
+    <option value="all" ${selectedExam === "all" ? "selected" : ""}>全部段考</option>
+    ${exams.map(e => `<option value="${esc(e.id)}" ${selectedExam === e.id ? "selected" : ""}>${esc(e.label)}</option>`).join("")}</select></label>
+    <div style="margin-top:14px"><strong>二、來源（可複選）</strong></div>
+    <div style="display:flex;flex-wrap:wrap;gap:16px;padding:10px 0">${sources.map(s => `<label><input type="checkbox" data-source="${esc(s)}" ${selectedSources.has(s) ? "checked" : ""} ${available.some(d => d.source === s) ? "" : "disabled"}> ${esc(s)}</label>`).join("")}</div>
+    <div class="row" style="flex-wrap:wrap;gap:8px"><strong>三、單元別（可複選）</strong><button type="button" class="button" id="selectAllUnits">全部選取</button><button type="button" class="button" id="clearUnits">清除選取</button></div>
+    ${sources.filter(s => selectedSources.has(s)).map(s => {
+      const units = available.filter(d => d.source === s);
+      return `<div style="margin-top:12px"><label><input type="checkbox" data-group="${esc(s)}" ${units.every(d => selectedUnits.has(d.id)) ? "checked" : ""}> <strong>${esc(s)} 全選</strong>（${units.filter(d => selectedUnits.has(d.id)).length}/${units.length}）</label><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px;padding:8px 0">${units.map(d => `<label><input type="checkbox" data-unit="${esc(d.id)}" ${selectedUnits.has(d.id) ? "checked" : ""}> ${esc(d.unit || d.label || d.file)}</label>`).join("")}</div></div>`;
+    }).join("")}
+    <div class="filter-count"><strong>${selectedUnits.size}</strong> 個單元 · <strong>${words.length}</strong> 個單字</div>
+  </section>`;
 }
 function bindFilterBar() {
-  const sourceEl = $("#sourceFilter"), unitEl = $("#unitFilter");
-  if (!sourceEl || !unitEl) return;
-  sourceEl.addEventListener("change", () => { selectedSource = sourceEl.value; selectedUnit = "all"; applyFiltersAndRender(); });
-  unitEl.addEventListener("change", () => { selectedUnit = unitEl.value; applyFiltersAndRender(); });
+  $("#examFilter")?.addEventListener("change", e => { selectedExam = e.target.value; resetFilters(); applyFiltersAndRender(); });
+  $$("[data-source]", app).forEach(el => el.addEventListener("change", () => {
+    const s = el.dataset.source;
+    if (el.checked) selectedSources.add(s); else selectedSources.delete(s);
+    examDecks().filter(d => d.source === s).forEach(d => el.checked ? selectedUnits.add(d.id) : selectedUnits.delete(d.id));
+    applyFiltersAndRender();
+  }));
+  $$("[data-unit]", app).forEach(el => el.addEventListener("change", () => {
+    if (el.checked) selectedUnits.add(el.dataset.unit); else selectedUnits.delete(el.dataset.unit);
+    applyFiltersAndRender();
+  }));
+  $$("[data-group]", app).forEach(el => el.addEventListener("change", () => {
+    sourceDecks().filter(d => d.source === el.dataset.group).forEach(d => el.checked ? selectedUnits.add(d.id) : selectedUnits.delete(d.id));
+    applyFiltersAndRender();
+  }));
+  $("#selectAllUnits")?.addEventListener("click", () => { selectedUnits = new Set(sourceDecks().map(d => d.id)); applyFiltersAndRender(); });
+  $("#clearUnits")?.addEventListener("click", () => { selectedUnits.clear(); applyFiltersAndRender(); });
 }
+
 function voiceSettings() {
   const voices = getEnglishVoices();
   const saved = getVoicePreference();
@@ -77,7 +109,7 @@ function applyFiltersAndRender() {
 }
 
 function render() {
-  if (!words.length) return;
+  if (!words.length) { app.innerHTML = `${filterBar()}<div class="empty">請選擇至少一個有單字的教材單元。</div>`; bindFilterBar(); return; }
   if (page === "review") renderReview();
   else if (page === "quiz") renderQuizHome();
   else if (page === "favorites") renderFavorites();
@@ -182,7 +214,7 @@ function startQuiz() {
   if (mode !== "spelling" && pool.length < 4) { toast("四選一至少需要 4 個可用單字。"); return; }
   pool = shuffle(pool);
   if (countValue !== "all") pool = pool.slice(0, Math.min(Number(countValue), pool.length));
-  quiz = { mode, scope, source: selectedSource, unit: selectedUnit, pool, index: 0, answers: [], startedAt: new Date().toISOString(), current: null, locked: false };
+  quiz = { mode, scope, source: [...selectedSources], unit: [...selectedUnits], exam: selectedExam, pool, index: 0, answers: [], startedAt: new Date().toISOString(), current: null, locked: false };
   renderQuizQuestion();
 }
 function renderQuizQuestion() {
@@ -257,9 +289,10 @@ function finishQuiz() {
 }
 function renderFavorites() {
   const favorites = getFavorites(), wrong = getWrong();
-  app.innerHTML = `<div class="panel-heading"><div><h2>收藏與錯題</h2><p>收藏是主動標記；錯題會由測驗自動累積。</p></div></div>
+  app.innerHTML = `${filterBar()}<div class="panel-heading"><div><h2>收藏與錯題</h2><p>收藏是主動標記；錯題會由測驗自動累積。</p></div></div>
     <div class="row" style="margin-bottom:16px"><button class="button button-primary" data-list="favorites">我的收藏（${favorites.length}）</button><button class="button" data-list="wrong">錯題單字（${wrong.length}）</button><button class="button" data-list="all">全部題庫（${words.length}）</button></div>
     <div class="list-tools"><input id="wordSearch" class="text-input" style="max-width:360px" placeholder="搜尋英文或中文意思…"></div><div id="wordList"></div>`;
+  bindFilterBar();
   let listMode = "favorites";
   const draw = () => {
     const list = (listMode === "favorites" ? favorites : listMode === "wrong" ? wrong : words).filter(w => {
@@ -311,7 +344,7 @@ function bindGlobal() {
     finally { e.target.value = ""; }
   });
   document.addEventListener("keydown", e => {
-    if (["INPUT","TEXTAREA","SELECT"].includes(e.target.tagName)) return;
+    if (["INPUT","TEXTAREA","SELECT","BUTTON"].includes(e.target.tagName) || !words.length) return;
     if (page === "review") {
       if (e.code === "Space") { e.preventDefault(); flipped = !flipped; renderReview(); }
       if (e.key === "Enter" && currentReview) { try { speak(currentReview.word); } catch(err) { toast(err.message); } }
@@ -324,9 +357,11 @@ async function init() {
   try {
     state = loadState();
     const loaded = await loadWords();
-    allWords = loaded.words; decks = loaded.decks;
+    allWords = loaded.words; decks = loaded.decks; exams = loaded.exams;
+    selectedExam = exams.length === 1 ? exams[0].id : "all";
+    resetFilters();
     words = getFilteredWords();
-    statusEl.textContent = `已載入 ${allWords.length} 個單字、${decks.length} 個教材單元 · 紀錄儲存於此瀏覽器`;
+    statusEl.textContent = `已載入 ${allWords.length} 個單字、${decks.length} 個教材單元 · 紀錄儲存於此瀏覽器${loaded.errors.length ? ` · ${loaded.errors.length} 個題庫載入失敗` : ""}`;
     reviewQueue = shuffle(words);
     currentReview = reviewQueue[0] || null;
     render();

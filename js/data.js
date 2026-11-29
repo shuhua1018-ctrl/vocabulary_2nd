@@ -91,6 +91,7 @@ export async function loadWords() {
           collocation: section(back, ["搭配詞", "collocation", "片語"]),
           sentence: section(back, ["例句", "example"]),
           deckId: deck.id,
+          exam: deck.exam || "unassigned",
           source: deck.source || "未分類教材",
           unit: deck.unit || deck.label || deck.file,
           deckLabel: deck.label || `${deck.source || "未分類教材"}｜${deck.unit || deck.file}`
@@ -103,5 +104,9 @@ export async function loadWords() {
   if (!allWords.length) throw new Error(`沒有載入任何有效單字。${errors.length ? "\n" + errors.join("\n") : ""}`);
   // 有部分題庫可用時不中斷整個網站，但把失敗題庫列在控制台供除錯。
   if (errors.length) console.warn("部分教材載入失敗：", errors);
-  return { words: allWords, decks: catalog.decks, errors };
+  const validIds = new Set(allWords.map(w => w.deckId));
+  const decks = catalog.decks.filter(d => validIds.has(d.id)).map(d => ({...d, exam: d.exam || "unassigned", source: d.source || "未分類教材"}));
+  const labels = new Map((catalog.exams || []).map(e => [e.id, e.label]));
+  const exams = [...new Set(decks.map(d => d.exam))].map(id => ({id, label: labels.get(id) || (id === "unassigned" ? "未分類段考" : id)}));
+  return { words: allWords, decks, exams, errors };
 }
