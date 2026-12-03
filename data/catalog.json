@@ -43,14 +43,6 @@
       "file": "review2.csv"
     },
     {
-      "id": "review4",
-      "exam": "g11_s1_exam2",
-      "source": "課本",
-      "unit": "Review 4",
-      "label": "課本｜Review 4",
-      "file": "review4.csv"
-    },
-    {
       "id": "oct_unit8",
       "exam": "g11_s1_exam2",
       "source": "雜誌",
