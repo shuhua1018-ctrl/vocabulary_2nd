@@ -144,7 +144,7 @@
       "source": "課本",
       "unit": "Lesson 7",
       "label": "課本｜Lesson 7",
-      "file": "lesson7.CSV"
+      "file": "lesson7.csv"
     },
     {
       "id": "lesson8",
@@ -152,7 +152,7 @@
       "source": "課本",
       "unit": "Lesson 8",
       "label": "課本｜Lesson 8",
-      "file": "lesson8.CSV"
+      "file": "lesson8.csv"
     },
     {
       "id": "lesson9",
@@ -160,7 +160,7 @@
       "source": "課本",
       "unit": "Lesson 9",
       "label": "課本｜Lesson 9",
-      "file": "lesson9.CSV"
+      "file": "lesson9.csv"
     },
     {
       "id": "review3",
