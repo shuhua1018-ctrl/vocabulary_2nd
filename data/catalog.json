@@ -6,7 +6,7 @@
     },
     {
       "id": "g11_s1_exam3",
-      "label": "高二上第三次月考"
+      "label": "高二上第三次月å考"
     }
   ],
   "decks": [
@@ -16,7 +16,7 @@
       "source": "課本",
       "unit": "Lesson 4",
       "label": "課本｜Lesson 4",
-      "file": "lesson4.csv"
+      "file": "book3_lesson4.csv"
     },
     {
       "id": "lesson5",
@@ -24,7 +24,7 @@
       "source": "課本",
       "unit": "Lesson 5",
       "label": "課本｜Lesson 5",
-      "file": "lesson5.csv"
+      "file": "book3_lesson5.csv"
     },
     {
       "id": "lesson6",
@@ -32,7 +32,7 @@
       "source": "課本",
       "unit": "Lesson 6",
       "label": "課本｜Lesson 6",
-      "file": "lesson6.csv"
+      "file": "book3_lesson6.csv"
     },
     {
       "id": "review2",
@@ -40,7 +40,7 @@
       "source": "課本",
       "unit": "Review 2",
       "label": "課本｜Review 2",
-      "file": "review2.csv"
+      "file": "book3_review2.csv"
     },
     {
       "id": "oct_unit8",
@@ -144,7 +144,7 @@
       "source": "課本",
       "unit": "Lesson 7",
       "label": "課本｜Lesson 7",
-      "file": "lesson7.csv"
+      "file": "book3_lesson7.csv"
     },
     {
       "id": "lesson8",
@@ -152,7 +152,7 @@
       "source": "課本",
       "unit": "Lesson 8",
       "label": "課本｜Lesson 8",
-      "file": "lesson8.csv"
+      "file": "book3_lesson8.csv"
     },
     {
       "id": "lesson9",
@@ -160,7 +160,7 @@
       "source": "課本",
       "unit": "Lesson 9",
       "label": "課本｜Lesson 9",
-      "file": "lesson9.csv"
+      "file": "book3_lesson9.csv"
     },
     {
       "id": "review3",
@@ -168,7 +168,7 @@
       "source": "課本",
       "unit": "Review 3",
       "label": "課本｜Review 3",
-      "file": "review3.csv"
+      "file": "book3_review3.csv"
     },
     {
       "id": "dec_unit1",
